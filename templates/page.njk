@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta name="robots" content="{{ robots }}">
+  <meta name="theme-color" content="#713884">
+  {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ origin }}/media/compartilhamento.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coletivo Arte-Cruz — artes cênicas, corporais e musicais em Riacho da Cruz/RN.">
+  {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {% if page.kind=='home' or page.project.artwork %}<link rel="preload" as="image" href="/media/cenario-estrelas.webp">{% endif %}
+  <script type="application/ld+json">{{ schema | safe }}</script>
+  <script src="/enhance.js"></script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="utility-bar"><span>Arte e cultura em <strong>Riacho da Cruz / RN</strong></span><div><button type="button" data-motion-toggle aria-pressed="false">Pausar animações</button><a href="{{ site.instagram }}">Instagram <span aria-hidden="true">↗</span></a></div></div>
+<div class="brand-colors" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="/" title="Página inicial"><img class="brand-logo" src="/media/marca.webp" width="88" height="88" alt=""><span>COLETIVO<strong>ARTE-CRUZ</strong><small>Artes cênicas, corporais e musicais</small></span></a>
+  <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+  <nav id="navigation" aria-label="Navegação principal">
+    <a href="/o-coletivo/" {% if page.kind=='about' %}aria-current="page"{% endif %}>O coletivo</a>
+    <a href="/projetos/" {% if page.kind=='projects' or page.kind=='project' %}aria-current="page"{% endif %}>Projetos</a>
+    <a href="/memoria/" {% if page.kind=='archive' or page.kind=='post' %}aria-current="page"{% endif %}>Memória</a>
+    <a href="/pessoas/" {% if page.kind=='people' %}aria-current="page"{% endif %}>Pessoas</a>
+    <a href="/agenda/" {% if page.kind=='agenda' %}aria-current="page"{% endif %}>Agenda</a>
+    <a class="nav-contact" href="/contato/" {% if page.kind=='contact' %}aria-current="page"{% endif %}>Contato <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<div class="page-curtain" aria-hidden="true"><span>ARTE-CRUZ</span></div>
+{% if page.project.status=='Cancelado' %}<div class="ambient-sky" aria-hidden="true">{% include 'stars.njk' %}</div>{% endif %}
+<main id="conteudo" tabindex="-1" class="page-content">
+  {% include 'views/' + page.kind + '.njk' %}
+</main>
+<footer class="site-footer">
+  <div class="brand-colors" aria-hidden="true"></div>
+  <div class="footer-main container"><div><a class="footer-brand" href="/">Coletivo<br><strong>Arte-Cruz</strong></a><p>Artes cênicas, corporais e musicais.<br>Riacho da Cruz / Rio Grande do Norte.</p></div><div><p class="eyebrow">Explore</p><a href="/projetos/">Projetos</a><a href="/memoria/">Memória e publicações</a><a href="/pessoas/">Pessoas</a></div><div><p class="eyebrow">Encontre o coletivo</p><a href="{{ site.instagram }}">@coletivo.artecruz <span aria-hidden="true">↗</span></a><a href="/contato/">Contato</a><a href="/acessibilidade/">Acessibilidade</a></div></div>
+  <div class="footer-bottom container"><span>Coletivo Arte-Cruz · Cultura feita em coletivo.</span><span>Fotografias e relatos: publicações do grupo e colaboradores.</span></div>
+</footer>
+</body></html>

@@ -1,0 +1,15 @@
+<article class="container section memory-article">
+  <a class="back-link" href="/memoria/">← Voltar à memória</a>
+  <div class="memory-header"><p class="eyebrow">{{ page.post.category }} · Registro histórico</p><h1>{{ page.post.title }}<span>.</span></h1><p>Publicado em <time datetime="{{ page.post.isoDate }}">{{ page.post.dateDisplay }}</time> · {{ page.post.author }}</p></div>
+  <div class="memory-layout">
+    <figure class="memory-photo">{% if page.post.image %}<img src="{{ page.post.image }}" width="640" height="640" alt="Imagem ou capa de vídeo da publicação {{ page.post.title }}.">{% else %}<div class="image-fallback">A publicação original contém um vídeo sem capa recuperável.</div>{% endif %}<figcaption>Imagem da publicação original. Fotografias, artes e capas de vídeo são preservadas com seus créditos de origem.</figcaption></figure>
+    <div class="prose">
+      <p class="memory-summary">{{ page.post.summary }}</p>
+      {% if page.post.year==2026 %}<aside class="editorial-note"><h2>Projeto cancelado</h2><p>Este registro corresponde à preparação do Auto de Natal de 2026, edição cancelada. Convites e chamadas abaixo não estão vigentes.</p><a href="/projetos/auto-de-natal-2026/">Consulte a situação do projeto</a></aside>{% endif %}
+      <h2>Da publicação original</h2>
+      <p class="source-note">O trecho abaixo pertence ao registro histórico. A publicação completa pode ser consultada no Instagram; convites antigos não representam inscrições abertas.</p>
+      {% if page.post.excerpt %}<blockquote class="original-caption">{{ page.post.excerpt }}{% if page.post.excerptTruncated %}…{% endif %}</blockquote>{% else %}<p>A legenda desta publicação não está disponível nos metadados consultados. A imagem e o endereço original foram preservados.</p>{% endif %}
+      <a class="button button-purple" href="{{ page.post.url }}">Ver publicação original <span aria-hidden="true">↗</span></a><p class="source-note">Fonte: {{ page.post.author }} no Instagram. Consulta em 8 de dezembro de 2026.</p>
+    </div>
+  </div>
+</article>

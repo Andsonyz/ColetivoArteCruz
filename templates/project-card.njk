@@ -1,0 +1,6 @@
+<article class="project-card reveal">
+  <a class="project-image" href="/projetos/{{ project.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ project.cover }}" width="640" height="640" loading="lazy" alt=""><span class="card-category">{{ project.category }}</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+  <div class="project-card-copy"><div class="card-meta"><span>{{ project.year }}</span><span class="status {% if project.status=='Cancelado' %}status-cancelled{% endif %}">{{ project.status }}</span></div>
+  {% if page.kind=='projects' %}<h2>{% else %}<h3>{% endif %}<a href="/projetos/{{ project.slug }}/">{{ project.title }}</a>{% if page.kind=='projects' %}</h2>{% else %}</h3>{% endif %}
+  <p>{{ project.description }}</p></div>
+</article>

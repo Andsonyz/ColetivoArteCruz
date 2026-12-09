@@ -1,0 +1,12 @@
+<section class="page-intro container"><p class="eyebrow">Programação e comunicados</p><h1>Agenda<span>.</span></h1><p>Acompanhe a situação dos projetos e consulte os canais oficiais antes de se deslocar para uma atividade.</p></section>
+<section class="container section agenda-layout">
+  <div class="agenda-current reveal"><p class="eyebrow">Comunicado · 2026</p><span class="status status-cancelled">Cancelado</span><h2>A Estrela do Amanhã</h2><p>A edição de 2026 do Auto de Natal foi cancelada. Não há data de apresentação ou inscrição vigente anunciada nesta página.</p><a class="text-link" href="/projetos/auto-de-natal-2026/">Consulte o registro do projeto <span aria-hidden="true">↗</span></a></div>
+  <div class="prose">
+    <h2>Próximas atividades</h2>
+    {% if events.upcoming.length %}{% for event in events.upcoming %}<article><h3>{{ event.title }}</h3><p>{{ event.dateLabel }} · {{ event.location }}</p><a href="{{ event.url }}">Informações da atividade</a></article>{% endfor %}{% else %}<p>Não há uma próxima atividade com data e local confirmados publicada neste site. Acompanhe os comunicados do coletivo no Instagram.</p>{% endif %}
+    <a class="button button-purple" href="{{ site.instagram }}">Consultar o Instagram <span aria-hidden="true">↗</span></a>
+    <h2>Atividades anteriores</h2>
+    {% if events.archive.length %}{% for event in events.archive %}<article class="agenda-event"><h3>{{ event.title }}</h3><p>{{ event.dateLabel }} · {{ event.location }}</p><a href="{{ event.url }}">Consulte o registro da atividade</a></article>{% endfor %}{% endif %}
+    <p>As chamadas de inscrições e atividades antigas ficam no acervo, identificadas como registros históricos.</p><a class="text-link" href="/memoria/">Explore a memória do coletivo <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

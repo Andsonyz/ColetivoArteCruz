@@ -1,0 +1,4 @@
+<article class="record-card reveal" data-archive-card data-category="{{ post.category }}" data-search="{{ post.title }} {{ post.summary }} {{ post.year }}">
+  <a class="record-image" href="/memoria/{{ post.id }}/" tabindex="-1" aria-hidden="true">{% if post.image %}<img src="{{ post.image }}" srcset="{{ post.thumb }} 320w, {{ post.image }} 640w" sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" width="640" height="640" loading="lazy" alt="">{% else %}<span class="image-fallback">Dança e formação</span>{% endif %}<span>{{ post.category }}</span></a>
+  <div class="record-copy"><time datetime="{{ post.isoDate }}">{{ post.dateDisplay }}</time>{% if page.kind=='archive' %}<h2>{% else %}<h3>{% endif %}<a href="/memoria/{{ post.id }}/">{{ post.title }}</a>{% if page.kind=='archive' %}</h2>{% else %}</h3>{% endif %}<p>{{ post.summary }}</p><a class="text-link" href="/memoria/{{ post.id }}/">Ler registro <span aria-hidden="true">↗</span></a></div>
+</article>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.generated/
+.generated-build/
+.generated-test/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+reports/
+.wrangler/
+*.log
